@@ -1,5 +1,4 @@
-
-// OPEN BIRTHDAY GIFT
+// OPEN THE BIRTHDAY GIFT
 
 const openGift = document.getElementById("openGift");
 const introScreen = document.getElementById("introScreen");
@@ -7,82 +6,43 @@ const mainWebsite = document.getElementById("mainWebsite");
 
 openGift.addEventListener("click", () => {
 
-    introScreen.classList.add("hide");
+    introScreen.style.display = "none";
 
-    mainWebsite.classList.add("show");
+    mainWebsite.classList.add("visible");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
 
     createConfetti();
-
-    setTimeout(() => {
-        introScreen.style.display = "none";
-    }, 1000);
 
 });
 
 
-// FLOATING PARTICLES
-
-const particles = document.getElementById("particles");
-
-function createParticles() {
-
-    for (let i = 0; i < 25; i++) {
-
-        const particle = document.createElement("span");
-
-        particle.classList.add("particle");
-
-        particle.innerHTML = ["♡", "✦", "✧", "♥"][
-            Math.floor(Math.random() * 4)
-        ];
-
-        particle.style.left = Math.random() * 100 + "%";
-
-        particle.style.fontSize = (12 + Math.random() * 18) + "px";
-
-        particle.style.animationDuration =
-            (8 + Math.random() * 12) + "s";
-
-        particle.style.animationDelay =
-            (Math.random() * 10) + "s";
-
-        particles.appendChild(particle);
-
-    }
-
-}
-
-createParticles();
-
-
-// CONFETTI
+// CONFETTI ANIMATION
 
 function createConfetti() {
 
-    const symbols = ["💜", "💗", "✨", "♡", "🎉", "🌸"];
+    const symbols = ["💗", "✨", "🌸", "♡", "🎉"];
 
     for (let i = 0; i < 45; i++) {
 
-        const confetti = document.createElement("span");
+        const confetti = document.createElement("div");
 
-        confetti.innerHTML =
+        confetti.textContent =
             symbols[Math.floor(Math.random() * symbols.length)];
 
         confetti.style.position = "fixed";
-
         confetti.style.left = Math.random() * 100 + "vw";
-
         confetti.style.top = "-30px";
-
-        confetti.style.fontSize = (15 + Math.random() * 18) + "px";
-
-        confetti.style.zIndex = "300";
-
+        confetti.style.fontSize = (12 + Math.random() * 15) + "px";
+        confetti.style.zIndex = "2000";
         confetti.style.pointerEvents = "none";
 
         document.body.appendChild(confetti);
 
-        const duration = 2000 + Math.random() * 2500;
+        const duration = 2500 + Math.random() * 2500;
 
         const animation = confetti.animate(
             [
@@ -92,13 +52,14 @@ function createConfetti() {
                 },
                 {
                     transform:
-                        `translateY(110vh) rotate(${Math.random() * 700}deg)`,
+                        `translateY(110vh) rotate(${Math.random() * 500}deg)`,
                     opacity: 0
                 }
             ],
             {
                 duration: duration,
-                easing: "ease-in"
+                easing: "ease-in",
+                fill: "forwards"
             }
         );
 
@@ -111,10 +72,9 @@ function createConfetti() {
 }
 
 
-// OPEN SPECIAL LETTER
+// OPEN AND CLOSE LETTER
 
 const letterButton = document.getElementById("letterButton");
-
 const letterContent = document.getElementById("letterContent");
 
 letterButton.addEventListener("click", () => {
@@ -123,11 +83,16 @@ letterButton.addEventListener("click", () => {
 
     if (letterContent.classList.contains("show")) {
 
-        letterButton.innerHTML = "Close Your Letter ✕";
+        letterButton.textContent = "Close Our Letter ♡";
+
+        letterContent.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
 
     } else {
 
-        letterButton.innerHTML = "Open Your Special Letter 💌";
+        letterButton.textContent = "Open Our Letter 💌";
 
     }
 
@@ -139,9 +104,7 @@ letterButton.addEventListener("click", () => {
 const galleryImages = document.querySelectorAll(".memory-photo img");
 
 const lightbox = document.getElementById("lightbox");
-
 const lightboxImage = document.getElementById("lightboxImage");
-
 const closeLightbox = document.getElementById("closeLightbox");
 
 galleryImages.forEach((img) => {
@@ -150,8 +113,6 @@ galleryImages.forEach((img) => {
 
         lightboxImage.src = img.src;
 
-        lightboxImage.alt = img.alt;
-
         lightbox.classList.add("show");
 
     });
@@ -159,26 +120,19 @@ galleryImages.forEach((img) => {
 });
 
 
-// CLOSE IMAGE
+// CLOSE LIGHTBOX
 
-function hideLightbox() {
+closeLightbox.addEventListener("click", () => {
 
     lightbox.classList.remove("show");
 
-    lightboxImage.src = "";
-
-}
-
-closeLightbox.addEventListener("click", hideLightbox);
-
-
-// CLOSE WHEN CLICKING OUTSIDE IMAGE
+});
 
 lightbox.addEventListener("click", (event) => {
 
     if (event.target === lightbox) {
 
-        hideLightbox();
+        lightbox.classList.remove("show");
 
     }
 
@@ -191,7 +145,7 @@ document.addEventListener("keydown", (event) => {
 
     if (event.key === "Escape") {
 
-        hideLightbox();
+        lightbox.classList.remove("show");
 
     }
 
